@@ -94,6 +94,9 @@ targets even when the corresponding CLI is absent.
 - For local sources, require the source root and its manifest control file to
   be physical, no-follow objects; a symlinked local manifest is not a trusted
   way to select payload bytes for install or status.
+
+Reject or record the remaining integrity conditions explicitly:
+
 - Reject unknown/missing files, path traversal, absolute paths, symlinks, and
   digest mismatch.
 - Record source, ref, commit, payload manifest hash, per-file hashes, target,
@@ -101,9 +104,9 @@ targets even when the corresponding CLI is absent.
 - Treat `.ari-install.json` and `payload.manifest.json` as no-follow physical
   control files. A metadata symlink makes ownership unprovable; a manifest
   symlink is a local change. Never follow either outside the installed tree.
-- Treat SHA-256 custody as integrity against accident/tampering, not publisher
-  authenticity. Repository account/TLS/commit trust remains part of the supply
-  chain unless releases are independently signed.
+- Treat SHA-256 custody as protection against accidental or local payload
+  changes. Publisher identity still depends on repository account, transport
+  and commit trust unless releases are independently signed.
 
 ### Transaction and ownership
 
@@ -116,6 +119,9 @@ targets even when the corresponding CLI is absent.
   hashes unless `--force` is explicit.
 - Retain backups until every target swap succeeds; roll back earlier swaps if a
   later swap fails.
+
+Preserve replaced content and constrain cleanup:
+
 - On forced replacement, preserve the prior directory as a timestamped backup
   instead of deleting it.
 - Use an ownership marker for temporary/staging cleanup and never remove a path
@@ -124,6 +130,9 @@ targets even when the corresponding CLI is absent.
   clean only a stage owned by the current in-memory transaction; preserve
   interrupted-process stages until an authenticated cleanup journal exists or
   the operator reviews them.
+
+Bind filesystem identity through the swap:
+
 - Seal the physical identity of every destination-parent ancestor, use stable
   no-follow directory descriptors for swaps, and abort if an ancestor changes.
 - Hash the exact destination tree before staging and recheck it after staging,
@@ -134,8 +143,8 @@ targets even when the corresponding CLI is absent.
   uncertain backup is restored or preserved, never silently deleted.
 - Lock concurrent installer transactions.
 
-This is a process-lifetime transactional protocol, not a claim of crash-atomic
-multi-target commit. Atomic rename protects each individual destination, while
+This transactional protocol lasts for one installer process. It does not
+provide a crash-atomic multi-target commit. Atomic rename protects each individual destination, while
 power loss or process death can occur between destinations. Preserve owned
 stages/backups for inspection and recovery; do not describe the group as an
 atomic filesystem transaction until an authenticated recovery journal exists.
@@ -172,7 +181,8 @@ supplying `--ref` without `--source` is a provenance error.
 
 `--receipt` is valid only when status resolves exactly one destination. It
 atomically creates one `ari.update-preflight.v1` document and prints its exact
-path and SHA-256. It refuses an existing path unless `--force` is explicit and
+path and SHA-256. An existing path is refused until the operator explicitly
+selects `--force`; the command
 never accepts a multi-target check as one run's preflight. The document binds:
 
 - `checked_at` and `mode` (`online` or `offline`);
@@ -189,8 +199,8 @@ helper. Keep the receipt outside the subject project in a private directory.
 For an online trusted remote status, resolve the ref to an immutable commit,
 fetch that commit's `payload.manifest.json`, validate its schema, and compare
 both its raw digest and exact file map with installed metadata before reporting
-`UP_TO_DATE`. A same-commit mismatch is `LOCAL_CHANGED ...
-reason=TRUSTED_PAYLOAD_MISMATCH`, not freshness success.
+`UP_TO_DATE`. Report a same-commit mismatch as `LOCAL_CHANGED ...
+reason=TRUSTED_PAYLOAD_MISMATCH`. That result does not establish freshness.
 
 Never update after `ari_run.py start`. Pass the receipt and the same explicit
 trusted authority to run creation:
@@ -233,14 +243,9 @@ differs from installed metadata, a normal update fails with
 `PROVENANCE_MISMATCH`; only an operator-reviewed `--force` may intentionally
 reclaim the destination.
 
-A read-only status/update check should distinguish:
-
-- `UP_TO_DATE`;
-- `UPDATE_AVAILABLE`;
-- `LOCAL_CHANGED`;
-- `LOCAL_SOURCE_DIRTY`;
-- `UNMANAGED`;
-- `ERROR`.
+A read-only status or update check returns exactly one closed result:
+`UP_TO_DATE`, `UPDATE_AVAILABLE`, `LOCAL_CHANGED`, `LOCAL_SOURCE_DIRTY`,
+`UNMANAGED`, or `ERROR`.
 
 Local self-consistency checks must work offline, but offline mode cannot detect
 a coordinated rewrite of payload, local manifest, and metadata. Report
@@ -275,6 +280,9 @@ facilities when present, but keep these invariants:
 - independent packets are sent before cross-show;
 - scanners cannot share mutable ledgers;
 - report bytes are sealed before crossing;
+
+Coordinator and host constraints remain visible:
+
 - coordinator preserves source receipts and raw reports;
 - unavailable peers lower overlap status rather than blocking all useful work;
 - permissions remain those of the host/operator; never launch yolo/bypass mode
@@ -290,29 +298,21 @@ overlap dimension.
 
 ## Release validation
 
-Use hermetic stdlib tests with temporary homes/projects and no live agent calls.
-Cover:
+Use hermetic stdlib tests with temporary homes or projects and no live agent
+calls. The release matrix is mandatory:
 
-- common frontmatter, UI metadata, relative references, executable syntax, and
-  exactly one installed `SKILL.md`;
-- payload allowlist/manifest completeness and digest mismatch;
-- shared/Claude/Hermes user paths, project paths, target aliases,
-  `CLAUDE_CONFIG_DIR`, `HERMES_HOME`, spaces, and Unicode;
-- explicit and auto target selection without launching CLIs;
-- unmanaged destination refusal, idempotent reinstall, local-change refusal,
-  forced backup preservation, and uninstall ownership proof;
-- source symlink escape, path traversal, malformed manifest, unknown file,
-  partial download, same-parent staging, multi-target rollback, concurrent lock,
-  and interrupted transaction recovery;
-- Python-version rejection before helper parsing, destination-parent identity
-  replacement, exact destination edits after staging, forgeable stale-stage
-  markers, trusted-status provenance mismatch with zero network lookup, and
-  divergent managed sibling reporting;
-- installed-artifact self-test, not only source-tree tests;
-- no `.git`, caches, unrelated docs, fixtures, credentials, or duplicate skills
-  in the installed payload;
-- macOS/Linux behavior and an explicit Windows strategy if native Windows is
-  claimed.
+| Area | Required coverage |
+|---|---|
+| Skill shape | Common frontmatter, UI metadata and relative references; executable syntax; exactly one installed `SKILL.md` |
+| Payload | Allowlist and manifest completeness; digest mismatch |
+| Host paths | Shared, Claude and Hermes user paths; project paths and aliases; configuration roots; spaces and Unicode |
+| Selection | Explicit and automatic targets without launching host CLIs |
+| Ownership | Unmanaged-destination refusal; idempotent reinstall; local-change refusal; backup preservation; uninstall proof |
+| Transaction safety | Symlink escape and traversal; malformed or unknown payload files; partial download; staging; rollback; locking; interrupted recovery |
+| Adversarial identity | Python baseline rejection; parent replacement; edits after staging; forged stale markers; provenance mismatch without network; divergent siblings |
+| Installed behavior | Installed-artifact self-test together with source-tree tests |
+| Payload hygiene | No VCS directory, caches, unrelated documentation, fixtures, credentials or duplicate skills |
+| Operating systems | macOS and Linux behavior; an explicit Windows strategy whenever native Windows is claimed |
 
 Keep installer tests with the source only unless the installed payload also
 contains every source file they require. Never ship tests that fail solely

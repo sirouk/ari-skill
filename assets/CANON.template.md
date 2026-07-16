@@ -9,14 +9,16 @@ ari_finalize.py; do not make this document evidence for itself.
 ## Canon status
 <!-- ARI-SURFACE-ID: ARI-SURF-canon-status -->
 
-- ARI status: `{{INTENDED_STATUS}}`
-- Run ID: `{{RUN_ID}}`
-- Snapshot ID: `{{SNAPSHOT_ID}}`
-- Profile: `{{PROFILE}}`
-- Topology: `{{TOPOLOGY}}`
-- Discovery universe: `{{UNIVERSE_ID}}`
-- Closing freshness: `NOT YET CHECKED`
-- Start here: [TL;DR](#tldr) · [One-page brief](#one-page-executive-brief) · [Memory palace](#memory-palace--analogy-and-reality-bridge) · [Diagram](#grounded-architecture-diagram)
+| Field | Value |
+|---|---|
+| ARI status | `{{INTENDED_STATUS}}` |
+| Run ID | `{{RUN_ID}}` |
+| Snapshot ID | `{{SNAPSHOT_ID}}` |
+| Profile | `{{PROFILE}}` |
+| Topology | `{{TOPOLOGY}}` |
+| Discovery universe | `{{UNIVERSE_ID}}` |
+| Closing freshness | `NOT YET CHECKED` |
+| Start here | [TL;DR](#tldr) · [One-page brief](#one-page-executive-brief) · [Memory palace](#memory-palace--analogy-and-reality-bridge) · [Diagram](#grounded-architecture-diagram) |
 
 ## Scope, permissions, and limitations
 <!-- ARI-SURFACE-ID: ARI-SURF-scope-permissions-and-limitations -->
@@ -77,14 +79,26 @@ fonts or cram a complete dependency graph into the briefing diagram.
 ## System context and external dependencies
 <!-- ARI-SURFACE-ID: ARI-SURF-system-context-and-external-dependencies -->
 
+Define the system boundary, external actors and every dependency that affects
+observed behavior. Cite the governing claims.
+
 ## Repository and component atlas
 <!-- ARI-SURFACE-ID: ARI-SURF-repository-and-component-atlas -->
+
+Map behavioral components to owned paths and stable section IDs. Explain any
+layout that does not match runtime responsibility.
 
 ## Startup, lifecycle, and execution model
 <!-- ARI-SURFACE-ID: ARI-SURF-startup-lifecycle-and-execution-model -->
 
+Trace initialization through steady operation and shutdown. State lifecycle
+variants and the conditions that select them.
+
 ## End-to-end control and data flows
 <!-- ARI-SURFACE-ID: ARI-SURF-end-to-end-control-and-data-flows -->
+
+Trace each material flow across its section boundaries. Bind every transition
+to claims and reconciled edges.
 
 ## Components
 <!-- ARI-SURFACE-ID: ARI-SURF-components -->
@@ -95,38 +109,74 @@ For each component, use the invariant chapter shape from
 ## Interfaces, APIs, commands, events, and contracts
 <!-- ARI-SURFACE-ID: ARI-SURF-interfaces-apis-commands-events-and-contracts -->
 
+Record each callable or event-driven surface with its contract, consumers and
+compatibility rules.
+
 ## Data model, persistence, caches, and migrations
 <!-- ARI-SURFACE-ID: ARI-SURF-data-model-persistence-caches-and-migrations -->
+
+Describe durable state and transient state separately. Trace ownership,
+consistency rules and migration behavior.
 
 ## Configuration, environment, feature flags, and secrets flow
 <!-- ARI-SURFACE-ID: ARI-SURF-configuration-environment-feature-flags-and-secrets-flow -->
 
+Show how settings enter the system and alter behavior. Record secret names and
+flow without exposing secret values.
+
 ## Identity, authorization, trust, and privilege boundaries
 <!-- ARI-SURFACE-ID: ARI-SURF-identity-authorization-trust-and-privilege-boundaries -->
+
+Identify principals and permission checks. Trace every privilege or trust
+transition through its enforcement point.
 
 ## Concurrency, jobs, queues, scheduling, and ordering
 <!-- ARI-SURFACE-ID: ARI-SURF-concurrency-jobs-queues-scheduling-and-ordering -->
 
+Explain work coordination and ordering guarantees. State race exposure,
+cancellation behavior and retry semantics.
+
 ## Failure modes, retries, recovery, and resilience
 <!-- ARI-SURFACE-ID: ARI-SURF-failure-modes-retries-recovery-and-resilience -->
+
+Connect each material failure to detection and recovery behavior. Preserve any
+unverified resilience claim as an explicit unknown.
 
 ## Build, development, testing, and code generation
 <!-- ARI-SURFACE-ID: ARI-SURF-build-development-testing-and-code-generation -->
 
+Trace source into produced artifacts. Separate configured checks from checks
+observed under a captured environment.
+
 ## CI, release, deployment, infrastructure, and rollback
 <!-- ARI-SURFACE-ID: ARI-SURF-ci-release-deployment-infrastructure-and-rollback -->
+
+Trace the release path from automation through deployed infrastructure. State
+what evidence establishes rollback behavior.
 
 ## Observability and operations
 <!-- ARI-SURFACE-ID: ARI-SURF-observability-and-operations -->
 
+Map signals to the failures and operator decisions they support. Identify
+runbooks and operational gaps.
+
 ## Dependencies, supply chain, licenses, generated and opaque artifacts
 <!-- ARI-SURFACE-ID: ARI-SURF-dependencies-supply-chain-licenses-generated-and-opaque-artifacts -->
+
+Account for imported or generated behavior and its provenance. Preserve opaque
+content as a bounded limitation.
 
 ## Documentation and implementation contradictions
 <!-- ARI-SURFACE-ID: ARI-SURF-documentation-and-implementation-contradictions -->
 
+Record every material conflict between declared intent and established
+behavior. Link each disagreement to its deciding evidence.
+
 ## Unknowns, disputes, exclusions, and owner questions
 <!-- ARI-SURFACE-ID: ARI-SURF-unknowns-disputes-exclusions-and-owner-questions -->
+
+State unresolved claims and excluded surfaces directly. Ask only questions
+whose answers could change the canon.
 
 ## Coverage, overlap, validation, and freshness
 <!-- ARI-SURFACE-ID: ARI-SURF-coverage-overlap-validation-and-freshness -->

@@ -182,7 +182,8 @@ class SkillContractTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("Terminal human briefing layer", canon_contract)
-        self.assertIn("rendering pass, not another", canon_contract)
+        self.assertIn("rendering pass uses settled evidence", canon_contract)
+        self.assertIn("start another analysis phase", canon_contract)
         self.assertIn("memory-palace", skill.lower())
         self.assertRegex(skill, r"without zoom or\s+horizontal scrolling")
         self.assertIn("Diagram readability budget", canon_contract)

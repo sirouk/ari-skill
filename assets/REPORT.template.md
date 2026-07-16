@@ -20,35 +20,54 @@
 
 ## Receipt
 
-- Run / universe / snapshot / inventory:
-- Section / units / pass / lane:
-- Examiner / context / model / method family / host / tool versions:
-- Started / completed:
-- Actions performed and authorization basis:
-- Sensitive/redacted evidence created:
+| Receipt field | Recorded value |
+|---|---|
+| Run / universe / snapshot / inventory | |
+| Section / units / pass / lane | |
+| Examiner / context / model / method family | |
+| Host and tool versions | |
+| Started / completed | |
+| Actions performed and authorization basis | |
+| Sensitive or redacted evidence created | |
 
 ## Actual responsibility and reachability
 
-## Entry points, lifecycle, and variants
+State what the assigned surface owns and how it is reached.
 
-## Inputs, processing, outputs, state, and side effects
+## Entry points and runtime lifecycle
 
-## Dependencies, consumers, and boundary handshakes
+Trace every entry point through its lifecycle variants.
 
-For each edge, include endpoint, trigger/conditions, schema/version, trust,
-timing/order/retry, state/transaction, failure/recovery, evidence IDs, and
-whether the opposite endpoint still needs reconciliation.
+## Processing model and state effects
 
-## Configuration, environment, and trust
+Follow inputs through processing to their outputs. Record state transitions and
+external effects.
 
-## Concurrency, failure, recovery, and observability
+## Dependency and boundary handshakes
+
+For each edge, record its endpoint and trigger conditions. Add the schema
+version, trust boundary and ordering behavior. State transaction behavior and
+failure recovery, cite evidence IDs and identify unreconciled endpoints.
+
+## Configuration and trust context
+
+Trace settings from their source through the behavior they control. Record the
+environment and each trust transition.
+
+## Runtime resilience and observability
+
+Explain concurrency and failure recovery. Connect observable signals to the
+conditions they establish.
 
 ## Tests and authorized observations
 
-## Documentation drift, dead paths, duplicate paths, and negative space
+Separate static test declarations from observations captured during this pass.
 
-Bound all absence statements by exact search universe, methods, exclusions, and
-evasion limitations.
+## Drift and negative-space analysis
+
+Record documentation conflicts and unreachable or duplicate behavior. Bound
+each absence statement by its exact search universe and method. State the
+exclusions and evasion limits.
 
 ## Proposed atomic claims
 
@@ -59,32 +78,41 @@ not upgrade a state based on agreement alone.
 
 Provide `ari.evidence.v1` objects/paths. Never copy secret values.
 
-## Counterevidence, disputes, unknowns, and owner questions
+## Counterevidence and open questions
+
+Preserve disputes and unknowns. Ask only owner questions that could change a
+claim or disposition.
 
 ## Discovery delta
 
-- New units:
-- New edges:
-- Ownership conflicts:
-- Suggested universe revision:
+| Delta field | Result |
+|---|---|
+| New units | |
+| New edges | |
+| Ownership conflicts | |
+| Suggested universe revision | |
 
 ## Confidence vector
 
-- Evidence strength:
-- Examiner independence:
-- Method diversity:
-- Applicability:
-- Freshness:
-- Counterevidence severity:
-- Exact facts that would change the conclusions:
+| Confidence dimension | Assessment |
+|---|---|
+| Evidence strength | |
+| Examiner independence | |
+| Method diversity | |
+| Applicability | |
+| Freshness | |
+| Counterevidence severity | |
+| Exact facts that would change the conclusions | |
 
 ## Self-audit
 
-- [ ] Every owned unit reached required intensity or has a reasoned disposition.
-- [ ] Every known edge was traced to a stable contract or explicit unknown.
-- [ ] New units/edges and boundary handoffs are complete.
-- [ ] Counterevidence and documentation drift remain visible.
-- [ ] Negative claims are bounded.
-- [ ] No other lane's findings influenced this pre-crossing report.
-- [ ] No secret value was reproduced.
-- [ ] Report matches the assigned snapshot.
+| Done | Requirement |
+|---|---|
+| [ ] | Every owned unit reached required intensity or has a reasoned disposition. |
+| [ ] | Every known edge was traced to a stable contract or explicit unknown. |
+| [ ] | New units, edges and boundary handoffs are complete. |
+| [ ] | Counterevidence and documentation drift remain visible. |
+| [ ] | Negative claims are bounded. |
+| [ ] | No other lane's findings influenced this pre-crossing report. |
+| [ ] | No secret value was reproduced. |
+| [ ] | Report matches the assigned snapshot. |

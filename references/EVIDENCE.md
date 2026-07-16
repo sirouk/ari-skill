@@ -25,6 +25,9 @@ and freshness. Do not encode them as one false-precision confidence score.
 - `DECLARED`: docs, comments, names, examples, tickets, owner statements.
 - `STATIC_DIRECT`: exact source, config, schema, manifest, or artifact receipt.
 - `STATIC_DERIVED`: a listed multi-hop derivation from direct receipts.
+
+Observed and attested bases carry different custody:
+
 - `OBSERVED_CONTROLLED`: captured behavior in an authorized controlled run.
 - `OBSERVED_LIVE`: captured behavior in an authorized applicable environment.
 - `EXTERNAL_ATTESTED`: an upstream or human assertion that ARI cannot directly
@@ -37,6 +40,9 @@ and freshness. Do not encode them as one false-precision confidence score.
 - `SUPPORTED`: current admissible evidence from one examination or method.
 - `TENTATIVE`: plausible inference with an incomplete derivation or uncertain
   applicability.
+
+Unresolved or expired states remain explicit:
+
 - `UNKNOWN`: evidence absent, inaccessible, or insufficient.
 - `DISPUTED`: credible current evidence supports incompatible claims.
 - `STALE`: the evidence no longer matches snapshot or freshness policy.
@@ -54,6 +60,9 @@ Record, do not average:
 - evidence strength;
 - examiner independence;
 - method diversity;
+
+The remaining axes preserve context that an average would erase:
+
 - applicability;
 - freshness;
 - counterevidence severity.
@@ -101,10 +110,16 @@ Use stable IDs that remain unchanged during a run:
 - universe: `ARI-U-...`;
 - snapshot: `ARI-S-...`;
 - unit: `ARI-U-NNNN`;
+
+Semantic ledgers use these object IDs:
+
 - section: `ARI-SEC-NNN`;
 - edge: `ARI-E-NNNN`;
 - claim: `ARI-C-NNNN`;
 - evidence: `ARI-V-NNNN`;
+
+Review custody uses two additional IDs:
+
 - disagreement: `ARI-D-NNNN`;
 - pass: `ARI-P-NNNN`.
 
@@ -183,8 +198,8 @@ recomputes both imported identities from semantic inventory content. Changing
 the image and merely refreshing its outer hash therefore cannot preserve stale
 or forged inventory IDs.
 
-An image is inventory **as of a capture time**, never proof of live/current
-state or runtime behavior. The imported inventory's `captured_at` is mandatory
+An image records inventory at one capture time. It never proves live or current
+runtime behavior. The imported inventory's `captured_at` is mandatory
 RFC3339-with-timezone data and expires under the frozen
 `scope.json.analysis_policy.ttl.external_receipt_seconds` maximum. Bind the
 capture with a current `attestation` receipt whose ordinary TTL cannot exceed
@@ -261,6 +276,9 @@ Requirements:
   where its semantics apply. Copying a citation into another chapter does not
   make it applicable there.
 - Bound absence statements with searched universe and methods.
+
+Evidence-state requirements follow:
+
 - Keep intent claims distinct from implementation/behavior claims.
 - List the complete derivation for `STATIC_DERIVED`.
 - Require at least one current admissible receipt for `SUPPORTED`.
@@ -268,6 +286,9 @@ Requirements:
   provisional Survey data and cannot close a canon.
 - `TENTATIVE` material claims require current evidence plus an explicit
   condition or limitation; evidence-free hypotheses remain incomplete.
+
+Independent closure adds these checks:
+
 - Require independent examination and no unresolved counterevidence for
   `CORROBORATED`.
 - For `CORROBORATED`, require two validator-derived method families that are
@@ -275,6 +296,9 @@ Requirements:
   masquerade as a second runtime method, and runtime or negative-search output
   cannot masquerade as a second structure method.
 - Do not treat two citations to the same artifact as method diversity.
+
+Unknown and aging claims retain explicit custody:
+
 - Link `UNKNOWN` and `DISPUTED` material claims to a disagreement record.
 - Mark a claim `STALE` before reusing it when dependencies, applicability,
   evidence hash, snapshot, or TTL changes.
@@ -297,12 +321,15 @@ applicability may be narrower than its evidence, never broader: an `EXACT`
 claim cannot rest on `CONDITIONAL` or `UNCERTAIN` evidence, and every receipt
 condition and limitation must remain visible on the claim.
 
-The assertion/subject matrix is closed, not advisory:
+The assertion/subject matrix is closed and mandatory:
 
 - `STRUCTURE` + `PROJECT` requires `STATIC_DIRECT`.
 - `IMPLEMENTATION_BEHAVIOR` + `PROJECT` requires direct static, controlled, or
   live evidence; a declaration or attestation cannot prove implementation.
 - `RUNTIME_BEHAVIOR` requires `OBSERVED_CONTROLLED` or `OBSERVED_LIVE`.
+
+Absence and externally sourced assertions use separate rules:
+
 - `ABSENCE` requires `STATIC_DERIVED` from a current structured
   `negative_search` receipt.
 - `EXTERNAL_STATE` uses subject `EXTERNAL_ACTOR`, binds an `EXTERNAL:*`
@@ -369,10 +396,16 @@ Add:
 - canonical absolute working directory inside the frozen project root;
 - allowlisted/redacted environment names and relevant versions;
 - start/end time, timeout, exit/signal, and executor identity;
+
+Output and execution context require their own custody:
+
 - stdout/stderr artifact paths and SHA-256 values;
 - fixture/input/build/container/deployment identity;
 - side effects and cleanup result;
 - whether the result is controlled or live;
+
+Freshness and authorization complete the receipt:
+
 - TTL/freshness policy when time-sensitive.
 - `action_classes` naming every exercised authorization class and an
   `authorization_basis` containing the corresponding exact
@@ -423,9 +456,9 @@ themselves establish current implementation or runtime state.
 
 ### Negative-search receipt
 
-`negative_search` is a structured execution receipt, not prose saying “we
-searched.” It satisfies the complete command/runtime contract above and also
-records:
+`negative_search` requires a structured execution receipt. Prose that merely
+says “we searched” establishes no custody. The receipt satisfies the complete
+command/runtime contract above and also records:
 
 ```json
 {
@@ -509,6 +542,9 @@ ID, section list, and disposition rules. Each section records:
 - stable ID/title/kind;
 - owned unit IDs and path rules;
 - materiality and required intensity;
+
+The remaining fields bind boundaries and examination:
+
 - inbound/outbound edge IDs;
 - status and examiner passes;
 - report paths and report SHA-256 values.
@@ -651,7 +687,7 @@ used. `independence` and a verifier pass are not required. An optional
 same-lane gap sweep is a discovery aid only and cannot be counted as overlap,
 saturation, or closure evidence.
 
-Every inventory entry must have exactly one **terminal accounting outcome**:
+Every inventory entry must have exactly one terminal accounting outcome:
 either one primary owner whose section remains in the examination denominator,
 or one reasoned terminal non-examined disposition. The `ownership` map and the
 owning section's `item_ids` must reciprocally name the same unit and owner;
@@ -668,10 +704,10 @@ was permitted; it never proves that the exact unit had the asserted terminal
 state. Any valid non-examined terminal unit is an explicit canon qualification,
 not silent `CURRENT_CLOSED` coverage.
 
-Every `policy_id` must resolve to a frozen `scope.omission_policies` entry whose
+Every `policy_id` identifies a frozen `scope.omission_policies` entry whose
 selector kind actually matches that exact item's path/kind/status. Every
 scope/action reference uses an exact `scope.<field>=<JSON value>` binding and
-must be applicable to that item. Every claim/evidence ID must resolve to a
+must apply to that item. Every claim/evidence ID identifies a
 current valid record explicitly related to the same unit by unit/path/subject
 custody and carry `terminal_disposition_support` with the exact unit ID, state,
 and reason. Field existence, a real but unrelated policy, an action permission,
@@ -686,6 +722,9 @@ Each `ari.edge.v1` line records:
 - trigger/conditions and contract summary;
 - producer claim/evidence IDs;
 - consumer claim/evidence IDs;
+
+Reconciliation fields close the record:
+
 - producer and consumer reconciliation states;
 - applicability and snapshot;
 - final state: `RECONCILED`, `UNKNOWN`, `DISPUTED`, or `STALE`;
@@ -700,10 +739,10 @@ An external edge may be `RECONCILED` only when its claim names the exact
 from that represented side or a live observation. A controlled project-side
 runtime receipt plus a copied endpoint label cannot impersonate the remote
 actor. Otherwise its state remains `UNKNOWN` or `DISPUTED` with a linked
-disagreement. Every internal endpoint must resolve to a current section or
+disagreement. Every internal endpoint identifies a current section or
 inventory unit. Its claim binding is derived from `section_id` or explicit
-unit custody, its evidence must resolve to a unit owned by that endpoint, and
-the edge ID must appear in the source section's outputs and destination
+unit custody, and its evidence identifies a unit owned by that endpoint. The
+edge ID must appear in the source section's outputs and destination
 section's inputs. `UNCERTAIN` applicability is an explicit qualification, never
 silent closure.
 
@@ -716,6 +755,9 @@ Each `ari.disagreement.v1` line records:
 - one or more exact `surface_ids` for every affected canon chapter;
 - exact normalized question;
 - attempted resolution steps;
+
+Resolution fields preserve the decision path:
+
 - state: `OPEN`, `RESOLVED`, `ACCEPTED_QUALIFICATION`, or `BLOCKED`;
 - resolution/superseding IDs when resolved;
 - evidence or permission required to decide;
@@ -737,6 +779,9 @@ Emit separate integer numerators and denominators in `ari.coverage.v1`:
   or sections requiring overlap;
 - **boundary**: reconciled or explicitly qualified discovered edges /
   discovered edges, plus a separate reconciled-only count;
+
+Claim and validation dimensions are reported separately:
+
 - **evidence**: material claims meeting their state gate / material claims;
 - **validation**: unique authorized scenarios with one terminal, evidence-bound
   result / unique authorized scenario records;
@@ -778,6 +823,9 @@ Invalidate when:
 - a supporting claim changes;
 - an edge endpoint or contract changes;
 - applicability conditions change;
+
+Time and methodology changes also invalidate custody:
+
 - a time-sensitive TTL expires;
 - the inventory/discovery method changes in a way that affects absence claims;
 - the ARI schema/methodology changes incompatibly.
@@ -795,15 +843,24 @@ Fail closed on any of these:
 - a live local Git HEAD that differs from the snapshot-bound HEAD, even when
   the worktree bytes and tree are otherwise identical;
 - inventory error hidden as omission;
+
+Fail on accounting or authority defects:
+
 - orphan/double-owned unit or missing disposition reason;
 - non-reciprocal ownership or an attempted examination-denominator shrink;
 - unresolved terminal-disposition authority or material evidence sourced from
   a terminally dispositioned unit;
 - missing/changed report, receipt, or redacted artifact;
+
+Fail on semantic-reference defects:
+
 - duplicate ID or dangling claim/evidence/edge/section/disagreement reference;
 - state stronger than its evidence/independence/applicability permits;
 - material canon prose without resolvable claim IDs under strict validation;
 - edge marked reconciled without both endpoint handshakes;
+
+Fail on closure or publication defects:
+
 - external edge marked reconciled without endpoint-bound claim/evidence
   custody;
 - concealed load-bearing disagreement;

@@ -7,19 +7,12 @@ into a closure candidate.
 
 ## Contents
 
-1. [Freeze the run](#freeze-the-run)
-2. [Author in dependency order](#author-in-dependency-order)
-3. [Examiner packet and report identity](#examiner-packet-and-report-identity)
-4. [Evidence receipts](#evidence-receipts)
-5. [Claims](#claims)
-6. [Edges](#edges)
-7. [Disagreements and qualifications](#disagreements-and-qualifications)
-8. [Sections and independent passes](#sections-and-independent-passes)
-9. [Authorized validation scenarios](#authorized-validation-scenarios)
-10. [Challenge sweep](#challenge-sweep)
-11. [Incremental refresh](#incremental-refresh)
-12. [Render the terminal human briefing](#render-the-terminal-human-briefing)
-13. [Seal and validate](#seal-and-validate)
+| Stage | Sections |
+|---|---|
+| Establish custody | [Freeze the run](#freeze-the-run) · [Author in dependency order](#author-in-dependency-order) · [Examiner identity](#examiner-packet-and-report-identity) |
+| Author ledgers | [Evidence receipts](#evidence-receipts) · [Claims](#claims) · [Edges](#edges) · [Disagreements](#disagreements-and-qualifications) |
+| Close coverage | [Sections and passes](#sections-and-independent-passes) · [Validation scenarios](#authorized-validation-scenarios) · [Challenge sweep](#challenge-sweep) |
+| Publish or refresh | [Incremental refresh](#incremental-refresh) · [Terminal briefing](#render-the-terminal-human-briefing) · [Seal and validate](#seal-and-validate) |
 
 ## Freeze the run
 
@@ -109,7 +102,8 @@ the canon `CURRENT / QUALIFIED`. For an imaged root, use
 bytes to `external-roots/worker/inventory.json`, and closure checks the path,
 hash, schema, root, inventory ID, universe ID, and internally recomputed image
 identities. The imported `captured_at` expires under the frozen external TTL;
-it is inventory-as-of, not live/current behavior. Add a current `attestation`
+it establishes inventory at its capture time. It does not establish current
+runtime behavior. Add a current `attestation`
 receipt with `captured_external_inventory` binding those exact bytes, IDs,
 root, and capture time. A reciprocal material claim must be
 `EXTERNAL_STATE`/`EXTERNAL_ACTOR`, name `worker` in `external_root_ids`, bind its
@@ -128,21 +122,21 @@ plus the finalizer's force confirmation.
 
 Use this order so every reference resolves when validation runs:
 
-1. Repartition `sections.json` by behavioral responsibility and assign every
-   inventory item exactly once, or give it a policy-resolved terminal
-   disposition.
-2. Create independent packet/report pairs and complete the examinations.
-3. Write evidence artifacts, then their `ari.evidence.v1` receipts.
-4. Write atomic claims, edges, and disagreements as JSONL records.
-5. Reconcile both endpoints of each internal edge.
-6. Record authorized scenarios/results and the challenge history.
-7. Synthesize `CANON.draft.md` from the ledgers, citing material claim IDs and
-   every open or accepted disagreement ID.
-8. Render its terminal human briefing from those same settled ledgers.
-9. Refresh, validate, correct, and validate again before finalization.
+| Order | Authoring action |
+|---:|---|
+| 1 | Repartition `sections.json` by behavioral responsibility. Assign each inventory item once or give it a policy-resolved terminal disposition. |
+| 2 | Create independent packet/report pairs and complete their examinations. |
+| 3 | Write evidence artifacts followed by their `ari.evidence.v1` receipts. |
+| 4 | Write atomic claims and edge records. Add disagreement records where findings conflict. |
+| 5 | Reconcile both endpoints of each internal edge. |
+| 6 | Record authorized scenario results and the challenge history. |
+| 7 | Synthesize `CANON.draft.md` from the ledgers. Cite material claim IDs and every open or accepted disagreement ID. |
+| 8 | Render the terminal human briefing from those settled ledgers. |
+| 9 | Refresh and validate. Correct any defect, validate again and then finalize. |
 
 JSONL means one complete JSON object per line. Do not wrap a ledger in an
-array. Hashes are SHA-256 of exact file bytes, not a remembered command output.
+array. Compute each SHA-256 from exact file bytes. A remembered command output
+cannot establish the digest.
 
 ## Examiner packet and report identity
 
@@ -935,7 +929,8 @@ prose rather than a horizontally sprawling graph.
 Before validation, recompute all report, packet, evidence-artifact, diff, and
 receipt hashes from exact bytes. Run the validator; its live inventory and Git
 checks verify that the bound snapshot still represents the subject. Treat every
-reported gap as a ledger or evidence defect, not a prose-editing prompt. Do not
+reported gap as a ledger or evidence defect. Never respond by polishing prose
+around the defect. Do not
 call `refresh` merely to check freshness: it deliberately adopts a new snapshot
 ID, after which affected examination and synthesis artifacts must be rescanned
 or re-sealed.

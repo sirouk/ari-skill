@@ -2,19 +2,12 @@
 
 ## Contents
 
-1. [Purpose and guarantee](#purpose-and-guarantee)
-2. [Roles and custody](#roles-and-custody)
-3. [Calibration contract](#calibration-contract)
-4. [Discovery acquisition](#discovery-acquisition)
-5. [Universe and inspection intensity](#universe-and-inspection-intensity)
-6. [Segmentation and ownership](#segmentation-and-ownership)
-7. [Canon surface ledger](#canon-surface-ledger)
-8. [Independent imaging lanes](#independent-imaging-lanes)
-9. [Boundary handshakes](#boundary-handshakes)
-10. [Resonance and disagreement](#resonance-and-disagreement)
-11. [Saturation and closure](#saturation-and-closure)
-12. [Incremental refresh](#incremental-refresh)
-13. [Scale and failure behavior](#scale-and-failure-behavior)
+| Stage | Sections |
+|---|---|
+| Establish authority | [Purpose and guarantee](#purpose-and-guarantee) · [Roles and custody](#roles-and-custody) · [Calibration contract](#calibration-contract) |
+| Acquire and divide | [Discovery acquisition](#discovery-acquisition) · [Universe and intensity](#universe-and-inspection-intensity) · [Segmentation](#segmentation-and-ownership) |
+| Examine and reconcile | [Canon surface ledger](#canon-surface-ledger) · [Imaging lanes](#independent-imaging-lanes) · [Boundary handshakes](#boundary-handshakes) · [Disagreement](#resonance-and-disagreement) |
+| Close or refresh | [Saturation and closure](#saturation-and-closure) · [Incremental refresh](#incremental-refresh) · [Scale and failure](#scale-and-failure-behavior) |
 
 ## Purpose and guarantee
 
@@ -22,12 +15,11 @@ Use ARI to create a reproducible image of a declared project state. Bind the
 image to a snapshot, a finite versioned discovery universe, explicit methods,
 and a claim/evidence graph. Make every limitation inspectable.
 
-The guarantee is procedural and auditable:
-
-> For the named universe, profile, topology, methods, and snapshot, every
-> discovered unit received a recorded disposition; every required section and
-> boundary received the required examination; every material canon claim is
-> traceable to current evidence; every known qualification remains visible.
+The guarantee is procedural and auditable. For the named universe and frozen
+snapshot, every discovered unit receives a recorded disposition. The selected
+profile, topology and methods determine the required section and boundary
+examination. Every material canon claim remains traceable to current evidence,
+and every known qualification remains visible.
 
 Do not interpret that as proof that the project is correct, secure, free of
 dead code, or semantically exhausted. Dynamic loading, external services,
@@ -52,9 +44,9 @@ Do not allow concurrent writers to shared ledgers. Examiners write only their
 own packet/report paths. The coordinator ingests reports after hashing them.
 Preserve raw reports; a summary must not become the only copy of evidence.
 
-Record agent/model/tool identity as provenance, not authority. A model's stated
-confidence is a hypothesis about its analysis. Evidence and applicability
-control claim status.
+Record agent, model and tool identity as provenance. Those identities grant no
+authority. A model's stated confidence is a hypothesis about its analysis.
+Evidence and applicability control claim status.
 
 ## Calibration contract
 
@@ -104,6 +96,9 @@ Record separate authorization for:
 - VCS inspection;
 - local build/test execution;
 - repository or package-manager scripts;
+
+Actions that reach outside static project custody need separate gates:
+
 - dependency installation and network access;
 - containers, emulators, services, databases, and migrations;
 - credentials, live cloud/production inspection, and external model sharing;
@@ -127,6 +122,9 @@ Capture an opening snapshot with:
 - repository commit/tree and dirty-state digest when VCS exists;
 - stable inventory digest and per-file hashes for in-scope regular files;
 - submodule/nested-repository identifiers;
+
+Record tool and dependency identity in the same snapshot:
+
 - lockfile and manifest hashes;
 - ARI payload/version hash;
 - relevant tool versions and redacted environment descriptors.
@@ -142,7 +140,7 @@ inside the root, record and exclude it before the opening snapshot.
 ## Discovery acquisition
 
 Use orthogonal acquisition methods because no single inventory exposes all
-behavior. Record the methods and commands used, not just their results.
+behavior. Record each method and command alongside its result.
 
 ### Filesystem and VCS
 
@@ -198,12 +196,15 @@ Assign every discovered item a stable ID and kind. Units may represent:
 - runtime component/process;
 - interface or contract;
 - state store/model;
+
+Cross-cutting and external units use the remaining kinds:
+
 - build, validation, delivery, or operational surface;
 - execution, data, configuration, trust, or deployment edge;
 - external/opaque dependency;
 - validation scenario.
 
-Give every unit exactly one **terminal accounting outcome**: either one primary
+Give every unit exactly one terminal accounting outcome: either one primary
 section owner, which places it in the examination denominator, or one reasoned
 terminal non-examined disposition such as:
 
@@ -212,6 +213,9 @@ terminal non-examined disposition such as:
 - `generated`;
 - `vendored`;
 - `binary`;
+
+Unavailable or external content remains explicit:
+
 - `opaque`;
 - `unreadable`;
 - `external`;
@@ -222,7 +226,7 @@ reciprocally. Every terminal non-examined disposition requires an exact frozen
 policy selector that applies to the item's path/kind/status, an exact
 scope-field/value rule applicable to the item, or claim/evidence custody bound
 to the same unit and explicitly supporting the exact state and reason. An
-action-policy flag is authorization, not proof of the disposition. Excluded
+action-policy flag authorizes the action. It does not prove the disposition. Excluded
 and inaccessible units remain visible, qualify the result, and cannot inflate
 or shrink examination coverage.
 
@@ -280,6 +284,9 @@ Each section packet must include:
 - intended intensity and materiality;
 - known neighbors and open boundary hypotheses;
 - allowed/forbidden actions and sensitive-data rules;
+
+Delivery and custody fields complete the packet:
+
 - required output schemas and report path;
 - snapshot and inventory fingerprints;
 - examiner identity, pass method, and independence topology.
@@ -309,8 +316,9 @@ Do not promote a historical pass by changing its label; rerun and reseal a
 current-snapshot closing examination.
 
 Require the examiner to sweep beyond owned paths until a stable consumer or
-producer contract is reached. Stop at a real behavioral boundary, not a folder
-edge. Return newly discovered ownership conflicts to the coordinator.
+producer contract is reached. Stop at a real behavioral boundary. A folder edge
+alone cannot end the trace. Return newly discovered ownership conflicts to the
+coordinator.
 
 ## Canon surface ledger
 
@@ -370,6 +378,9 @@ Begin from artifacts and trace outward. Establish:
 - actual responsibility and reachability;
 - symbols, entry points, callers/callees, imports and dynamic loading;
 - inputs, outputs, state, side effects, invariants, and failure behavior;
+
+Complete the anatomy pass with configuration and verification:
+
 - configuration, flags, environment, versions, generated code, and dependencies;
 - inbound/outbound edges and the next stable contracts;
 - tests, dead/duplicate paths, and implementation/documentation drift.
@@ -381,6 +392,9 @@ Begin from actors and observable flows and trace inward. Establish:
 - lifecycle from bootstrap through shutdown;
 - end-to-end request, event, job, CLI, UI, and data flows;
 - persistence, caching, concurrency, ordering, retry, idempotency, and recovery;
+
+Complete the physiology pass across trust and release behavior:
+
 - trust/privilege transitions and external contracts;
 - build-to-release-to-deploy-to-operate path;
 - configured variants and environment-conditioned behavior.
@@ -394,6 +408,9 @@ Target blind spots and counterexamples:
 - multiple producers/consumers with incompatible contracts;
 - fallback, error, timeout, cancellation, partial-failure, and rollback paths;
 - code generation, reflection, plugin loading, native/binary/opaque components;
+
+Configuration and trust probes complete the contrast pass:
+
 - unused flags, stale config, shadow implementations, dead migrations, and
   deployment drift;
 - privilege escalation, trust-boundary ambiguity, secret flow, and supply-chain
@@ -408,7 +425,8 @@ the topology `solo-repeat`.
 Survey is the deliberate single-lane exception: use topology `solo-single`,
 record exactly one sealed anatomy-or-physiology pass per behavioral section,
 and do not create a verifier pass. A Survey same-lane gap sweep may discover
-omissions but remains part of that one lane, not independent overlap.
+omissions, but it remains part of the original lane. It cannot establish
+independent overlap.
 
 ## Boundary handshakes
 
@@ -423,6 +441,9 @@ the producer's stable contract. Reconcile at least:
 - schema/types/encoding/versioning;
 - authentication, authorization, identity, and trust;
 - timing, concurrency, ordering, retries, deduplication, and idempotency;
+
+State and failure fields complete the handshake:
+
 - side effects, state ownership, transactions, and consistency;
 - error, timeout, cancellation, partial-failure, and recovery behavior;
 - monitoring and operational ownership.
@@ -433,7 +454,8 @@ evidence records bind that exact `EXTERNAL:*` ID, and the evidence is a
 represented-side attestation artifact or live observation; a project-side
 controlled runtime receipt cannot impersonate the remote endpoint. Internal
 section/unit binding is derived from claim ownership and evidence related to a
-unit owned by that endpoint, not from a copied `endpoint_ids` label. If no
+unit owned by that endpoint. A copied `endpoint_ids` label cannot establish the
+binding. If no
 stable contract can be drawn, repartition the sections or keep the edge
 disputed.
 
@@ -452,21 +474,25 @@ Classify disagreement:
 - snapshot/version mismatch;
 - factual implementation disagreement;
 - reachability/environment disagreement;
+
+Classify policy and interpretation disputes separately:
+
 - scope/taxonomy disagreement;
 - interpretation disagreement;
 - materiality/risk disagreement.
 
 Resolve in this order:
 
-1. Normalize snapshot, definitions, build, flags, and environment.
-2. Compare exact receipts and derivation chains.
-3. Re-read source independently.
-4. Seek orthogonal static evidence.
-5. Run the smallest controlled authorized probe.
-6. Inspect an applicable live environment if authorized.
-7. Ask an owner and record the response as intent or attestation.
-8. Preserve both claims, consequences, and required deciding evidence if still
-   unresolved.
+| Order | Resolution action |
+|---:|---|
+| 1 | Normalize the snapshot and definitions. Align the build, flags and environment. |
+| 2 | Compare exact receipts and derivation chains. |
+| 3 | Re-read source independently. |
+| 4 | Seek orthogonal static evidence. |
+| 5 | Run the smallest controlled authorized probe. |
+| 6 | Inspect an applicable live environment when authorized. |
+| 7 | Ask an owner and record the response as intent or attestation. |
+| 8 | If still unresolved, preserve both claims and their consequences. State the evidence required to decide. |
 
 Treat disputes about entry points, external contracts, persisted data, trust,
 release/deploy, destructive behavior, or summary invariants as load-bearing
@@ -499,7 +525,8 @@ records canonical observed unit/edge arrays, their digests, and
 `scan_errors=[]`. The validator derives discoveries by set difference. The
 final sweep also requires a separate `negative_space_search` method backed by
 a fully valid hardened `negative_search` receipt for that exact input universe.
-It derives zero matches from the sealed invocation/result artifacts, not prose.
+Zero matches are derived from the sealed invocation and result artifacts.
+Prose cannot establish that result.
 Both method kinds need distinct validator-derived custody. The challenge report
 lists the exact sorted IDs in `ARI-METHOD-EVIDENCE-IDS`; the pre-examination
 packet does not claim the later results. Any optional authored counters, arrays,
@@ -532,7 +559,7 @@ exact full-profile lifecycle `state=status=READY_FOR_VALIDATION`. Its readiness
 object binds current scope and snapshot hashes, snapshot ID, live inventory and
 universe IDs, one matching RFC3339 `ready_at`/`verified_at`, the fixed author
 assertion, and the digest plus file count of the exact authored submission
-tree. This is a submission marker, not closure evidence.
+tree. This marker seals the submission. It provides no closure evidence.
 
 Any authored ledger, draft, packet, report, or evidence-receipt byte change
 afterward breaks the submission seal; rerun `ari_run.py ready` rather than
@@ -549,6 +576,9 @@ close until:
 - required intensity and independent overlap are complete;
 - every edge is reconciled or explicitly qualified;
 - every material claim meets its evidence gate;
+
+Reference and freshness gates complete closure:
+
 - every contradiction and unknown is dispositioned;
 - every claim/evidence/edge/canon reference resolves;
 - opening and closing snapshots match;
@@ -561,7 +591,7 @@ or `BLOCKED`, never forced convergence.
 
 Start from a validated lock and dependency index. Re-inventory before trusting
 any prior claim. Incremental work is a new examination over a smaller proven
-impact set, not permission to inherit conclusions by label.
+impact set. A retained label cannot carry conclusions into the new snapshot.
 
 1. Diff sources, config, manifests, lockfiles, generators, generated output,
    submodules, nested repos, inventory methods, ARI version, and time-sensitive
@@ -589,7 +619,8 @@ impact set, not permission to inherit conclusions by label.
 7. Emit added, removed, changed, revived, disputed, unresolved, and stale claim
    sets.
 
-Claim semantics are structural, not a comparison of prose alone. They include
+Claim semantics are structural. A prose comparison alone cannot establish
+equivalence. The semantics include
 the statement, `assertion_class`, `subject_class`, materiality, state, evidence
 basis, applicability, conditions, limitations, claim dependencies,
 disagreement binding, endpoint/item/surface/external-root binding,
@@ -658,6 +689,6 @@ input, mid-scan mutation, or missing tool:
 - continue independent work that remains valid;
 - fail the relevant closure gate.
 
-Treat local hashes as tamper-evident custody, not authenticity against a fully
-privileged same-host adversary. Raise assurance with an out-of-process witness
+Treat local hashes as tamper-evident custody. They cannot authenticate evidence
+against a fully privileged same-host adversary. Raise assurance with an out-of-process witness
 or signature only when the operator's threat model warrants it.

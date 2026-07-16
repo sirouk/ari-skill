@@ -7,19 +7,20 @@ and authorized runtime observations, then publishes the strongest account the
 captured evidence supports.
 
 It combines an agent orchestration protocol with deterministic standard-library
-utilities for inventory, custody, validation, refresh, and publication. It is
-not a one-command repository analyzer.
+utilities that preserve inventory and custody through validation and
+publication. A run follows a governed imaging workflow rather than a single
+repository-analysis command.
 
-ARI is deliberately stricter than an architecture summary. It keeps
-observations, inferences, disputes, unknowns, exclusions, and stale evidence
-distinct. It can prove coverage of a named discovery universe under declared
-methods; it cannot prove metaphysical completeness, project correctness, or
-security.
+ARI is deliberately stricter than an architecture summary. It separates direct
+observations from inference. Disputes and unknowns remain visible, as do
+exclusions and stale evidence. ARI can prove coverage of a named discovery
+universe under declared methods. That result cannot establish metaphysical
+completeness or certify project correctness and security.
 
 ## What ARI produces
 
-For Canon, Deep, and Assurance runs, the public entry point is one validated
-`CANON.md`. Its terminal human briefing contains:
+Profiles at Canon depth or higher publish one validated `CANON.md` as their
+public entry point. Its terminal human briefing contains:
 
 - a 100–150 word TL;DR;
 - a one-page executive brief;
@@ -27,7 +28,7 @@ For Canon, Deep, and Assurance runs, the public entry point is one validated
 - one coherent memory-palace analogy with a literal bridge to real components
   and edges;
 - one grounded, GitHub-renderable Mermaid architecture diagram; and
-- a provenance, evidence, unknowns, and staleness footer.
+- a provenance and evidence footer that also states unknowns and staleness.
 
 Those views are compiled from the same settled ledgers as the detailed canon.
 They do not trigger another scan, swarm, model, or independent architecture.
@@ -38,7 +39,7 @@ The private run workspace also preserves the machine-verifiable basis:
 
 | Artifact | Purpose |
 |---|---|
-| `run.json`, `scope.json`, `snapshot.json`, `inventory.json` | Frozen authority, subject, and discovery universe |
+| `run.json`, `scope.json`, `snapshot.json`, `inventory.json` | Frozen authority and subject; exact discovery universe |
 | `sections.json`, `claims.jsonl`, `edges.jsonl`, `disagreements.jsonl` | Semantic ownership, assertions, boundaries, and unresolved conflict |
 | `packets/`, `reports/`, `evidence/` | Independent examination and exact evidence custody |
 | `CANON.draft.md` | Pre-publication reconstruction |
@@ -63,14 +64,15 @@ flowchart TB
 ```
 
 Each material claim must resolve to current admissible evidence. Independent
-agreement without independent evidence is overlap, not corroboration. Negative
-claims remain bounded by their searched universe and exact method.
+agreement counts as overlap when the reviewers share the same evidence;
+corroboration requires independent evidence. Negative claims remain bounded by
+their searched universe and exact method.
 
 ### Diagram readability standard
 
-ARI's default diagram is a page-width briefing, not a wall-sized graph. It
-must remain readable at normal GitHub or editor width without zooming or
-horizontal scrolling. The canon contract therefore requires a portrait-first
+ARI's default diagram is a page-width briefing. Wall-sized graphs fail the
+briefing contract. The diagram must remain readable at normal GitHub or editor
+width without zooming or horizontal scrolling. The canon contract therefore requires a portrait-first
 `TB`/`TD` layout for larger flowcharts, no more than 12 major nodes, short
 wrapped labels of at most 32 visible characters per line, and one level of
 architectural abstraction. A compact `LR` view is permitted only for four or
@@ -82,11 +84,11 @@ reality-bridge table—not in tiny diagram text.
 
 | Profile | Intended use | Required imaging |
 |---|---|---|
-| **Survey** | Fast, full-surface orientation | One consistent anatomy or physiology pass at `I1` or higher; always `DRAFT` |
-| **Canon** | Default trustworthy project canon | Independent anatomy and physiology passes at `I2` over every section |
-| **Deep** | Material uncertainty and dynamic behavior | Canon plus an independent contrast lane at `I2` and authorized validation scenarios |
-| **Assurance** | Highest procedural confidence | Three independent `I3` lanes with cross-model, cross-method review |
-| **Incremental** | Refresh a previously sealed canon | Exact change impact, reverse invalidation, and targeted independent rescans |
+| Survey | Fast, full-surface orientation | One consistent anatomy or physiology pass at `I1` or higher; always `DRAFT` |
+| Canon | Default trustworthy project canon | Independent anatomy and physiology passes at `I2` over every section |
+| Deep | Material uncertainty and dynamic behavior | Canon plus an independent contrast lane at `I2` and authorized validation scenarios |
+| Assurance | Highest procedural confidence | Three independent `I3` lanes with cross-model, cross-method review |
+| Incremental | Refresh a previously sealed canon | Exact change impact, reverse invalidation, and targeted independent rescans |
 
 Scan depth and agent topology are recorded separately. ARI never represents a
 solo repeat as independent review. `I1` means classified, `I2` means traced,
@@ -119,16 +121,10 @@ install every supported physical target, or choose explicit targets:
 ./install.sh install --targets shared,claude,hermes
 ```
 
-After this repository is public, a convenience bootstrap is also available:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/sirouk/ari-skill/main/install.sh \
-  | sh -s -- install --targets auto
-```
-
-Review remote bootstrap code before piping it to a shell. For reproducible
-installation, use a reviewed checkout or pin both the bootstrap URL and
-payload resolution to a trusted full commit:
+The [agent handoff](#agent-handoff) includes the convenience bootstrap for an
+agent-managed installation. Review remote bootstrap code before piping it to a
+shell. For reproducible installation, use a reviewed checkout or pin both the
+bootstrap URL and payload resolution to a trusted full commit:
 
 ```sh
 COMMIT=<trusted-40-character-commit>
@@ -248,37 +244,41 @@ new version repeat its preflight. ARI refuses updates after `ari_run.py start`.
 
 ### Manual status and update
 
-For one installed destination:
+For one installed destination, declare the trusted source once:
 
 ```sh
 ARI_DIR="${AGENTS_HOME:-$HOME/.agents}/skills/ari"
+ARI_SOURCE="https://github.com/sirouk/ari-skill.git"
 
 "$ARI_DIR/install.sh" status --dest "$ARI_DIR" \
-  --source https://github.com/sirouk/ari-skill.git \
+  --source "$ARI_SOURCE" \
   --ref main
 
 "$ARI_DIR/install.sh" update --dest "$ARI_DIR" \
-  --source https://github.com/sirouk/ari-skill.git \
+  --source "$ARI_SOURCE" \
   --ref main
 ```
 
-To check or update every detected coordinator installation from a checkout:
+To check or update every detected coordinator installation from a checkout,
+reuse the same `ARI_SOURCE` value:
 
 ```sh
 ./install.sh status --targets auto \
-  --source https://github.com/sirouk/ari-skill.git --ref main
+  --source "$ARI_SOURCE" --ref main
 
 ./install.sh update --targets auto \
-  --source https://github.com/sirouk/ari-skill.git --ref main
+  --source "$ARI_SOURCE" --ref main
 ```
 
-The remote bootstrap also supports an explicit manual update:
+The remote bootstrap also supports a direct manual update:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/sirouk/ari-skill/main/install.sh \
   | sh -s -- update --targets auto \
-      --source https://github.com/sirouk/ari-skill.git --ref main
+      --source "$ARI_SOURCE" --ref main
 ```
+
+A reviewed checkout remains the clearest manual update path.
 
 For project scope, repeat the original `--scope project --project PATH` flags.
 For an exact install, use `update --dest ARI_DIR` as shown above. Managed

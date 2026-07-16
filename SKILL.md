@@ -41,9 +41,9 @@ Resolve every relative path from the directory containing this `SKILL.md`.
 Keep scan depth separate from agent topology.
 
 - **Survey**: Build the full inventory and a preliminary architecture across
-  all 22 canon surfaces. Use exactly one sealed `I1`-or-higher anatomy **or**
-  physiology pass per behavioral section, consistently choosing one lane for
-  the run. Independent verifier overlap is not applicable. `Unknown` and `Not
+  all 22 canon surfaces. Choose anatomy or physiology as the run-wide lane,
+  then complete exactly one sealed `I1`-or-higher pass for every behavioral
+  section. Independent verifier overlap is not applicable. `Unknown` and `Not
   applicable` are valid surface contents when honest. Always return `DRAFT`;
   never publish a Survey canon.
 - **Canon**: Inventory the full declared scope, run independent anatomy and
@@ -85,8 +85,8 @@ solo repeat as independent review.
    environment. IaC does not prove what is deployed; CI config does not prove
    what last ran.
 6. Bound every negative claim: state the universe and methods searched.
-7. Agreement without independent evidence is not corroboration. Two agents
-   citing the same source add interpretive overlap, not method diversity.
+7. Agreement without independent evidence does not corroborate a claim. Agents
+   citing the same source add overlap; method diversity needs another acquisition path.
 8. Preserve counterevidence and load-bearing disagreement at claim level.
 9. Bind every current claim to the closing snapshot. Do not mix snapshots.
 10. Build the machine-readable ledgers before prose. `CANON.md` must not become
@@ -213,9 +213,9 @@ intended output. If an existing output may be replaced, record
 `--allow-action output_replace` only after that replacement is authorized;
 finalizer flags cannot manufacture authorization after the freeze.
 
-“Freeze” is a procedural and hash-custody boundary, not a local agent's power
-to grant itself authority. No later ledger, scope edit, receipt, or CLI flag may
-expand operator permission. Destructive, external, live, credentialed, or
+“Freeze” establishes procedure and hash custody; it grants no local agent added
+authority. No later ledger, scope edit, receipt, or CLI flag may expand operator
+permission. Destructive, external, live, credentialed, or
 replacement actions still require the host's contemporaneous authorization.
 Local hashes prove internal consistency and expose ordinary mutation; they do
 not authenticate against a fully privileged same-user coordinator. When that
@@ -228,8 +228,8 @@ run directory. Do not write `CANON.md` yet.
 
 ### 2. Acquire the discovery universe
 
-Use the deterministic inventory as one acquisition method, not the whole
-analysis. Reconcile at least these surfaces when applicable:
+Use the deterministic inventory as one acquisition method. Complete the
+analysis by reconciling at least these surfaces when applicable:
 
 - on-disk, VCS-tracked, untracked, ignored, nested, submodule, symlink,
   generated, vendored, binary, and opaque artifacts;
@@ -247,9 +247,9 @@ unreadable, excessive, or inconvenient input.
 
 ### 3. Segment by behavior
 
-Build a component, lifecycle, data, interface, state, trust, and
-build-to-release atlas before final assignment. Partition by runtime
-responsibility and stable contract, not folder names alone.
+Build a component, lifecycle, data, interface, state, trust, and build-to-release
+atlas before final assignment. Partition by stable runtime responsibility and
+contract; folder names alone cannot define a behavioral section.
 
 - Give every unit exactly one primary section.
 - Give every Survey section exactly one examiner in the run's one selected
@@ -271,7 +271,7 @@ Recursively fan out only into graph-cohesive assignments that fit strong
 context. Preserve raw claim IDs, evidence IDs, unknowns, new discoveries, and
 boundary records through every summary level.
 
-Run two complete lanes for Canon and above:
+Profiles at Canon depth or higher require two complete lanes:
 
 - **Anatomy lane**: trace implementation bottom-up—artifacts, symbols,
   manifests, ownership, callers/callees, state, side effects, and outward
@@ -284,7 +284,7 @@ For Survey, select anatomy or physiology once for the entire final universe
 and seal one pass per behavioral section at minimum intensity `I1`. Do not
 manufacture verifier overlap; its required/applicable denominator is `0/0`.
 
-For Deep/Assurance or material uncertainty, run a **contrast lane** targeting
+For Deep/Assurance or material uncertainty, run a contrast lane targeting
 dynamic loading, dead/unreachable paths, duplicate implementations, config
 drift, generated/opaque artifacts, producer-consumer mismatches, privilege
 transitions, failure/recovery, and negative space.
@@ -327,7 +327,7 @@ After independent reports are sealed and hashed:
 
 1. Merge the union of discoveries into a new universe revision.
 2. Return every new in-scope unit and edge to every required lane.
-3. Compare atomic claims and boundary handshakes, not prose sentiment.
+3. Compare atomic claims and boundary handshakes; never use prose sentiment.
 4. Cross-show receipt-bound findings and confidence vectors.
 5. Require each lane to accept, dispute, narrow, or replace every material
    delta with its own receipts.
@@ -425,9 +425,8 @@ Return:
   validation numerator/denominator results;
 - evidence/method limitations, load-bearing disputes, opaque/excluded surfaces,
   owner questions, and the exact next evidence that would strengthen the canon;
-- for Canon and above, whether the final challenge sweep yielded zero new units
-  and which discovery methods that statement covers; for Survey, label any
-  optional same-lane gap sweep as non-closure evidence.
+- final-sweep yield and covered discovery methods for closable profiles; label
+  a Survey same-lane gap sweep as non-closure evidence.
 
 Do not reduce these dimensions to one project-truth score.
 

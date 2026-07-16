@@ -2,17 +2,12 @@
 
 ## Contents
 
-1. [Purpose](#purpose)
-2. [Authority and provenance](#authority-and-provenance)
-3. [Required document structure](#required-document-structure)
-4. [Invariant component chapter](#invariant-component-chapter)
-5. [Citation and prose rules](#citation-and-prose-rules)
-6. [Unknowns, disputes, and negative claims](#unknowns-disputes-and-negative-claims)
-7. [Coverage and status](#coverage-and-status)
-8. [Publishing and locking](#publishing-and-locking)
-9. [Refresh and manual annotations](#refresh-and-manual-annotations)
-10. [Quality gate](#quality-gate)
-11. [Complete Survey authoring example](#complete-survey-authoring-example)
+| Stage | Sections |
+|---|---|
+| Establish the document | [Purpose](#purpose) · [Authority and provenance](#authority-and-provenance) · [Required structure](#required-document-structure) |
+| Author grounded chapters | [Component chapter](#invariant-component-chapter) · [Citation rules](#citation-and-prose-rules) · [Unknowns and disputes](#unknowns-disputes-and-negative-claims) |
+| Close and publish | [Coverage and status](#coverage-and-status) · [Publishing and locking](#publishing-and-locking) · [Refresh and annotations](#refresh-and-manual-annotations) |
+| Verify the result | [Quality gate](#quality-gate) · [Survey example](#complete-survey-authoring-example) |
 
 ## Purpose
 
@@ -31,16 +26,18 @@ The claim/evidence graph is authoritative for factual status. `CANON.md`
 renders and connects those facts. If prose and ledger conflict, validation must
 fail; do not silently prefer the prose.
 
-Begin with a compact status block containing:
+Begin with a compact status table:
 
-- ARI status and qualification;
-- run, universe, snapshot, and inventory IDs/digests;
-- profile and topology;
-- project roots and represented ref/dirty state;
-- opening/closing time and freshness result;
-- ARI payload commit/manifest hash;
-- prior canon lock for refreshes;
-- links/paths to coverage, disagreements, and evidence index.
+| Status field | Required content |
+|---|---|
+| Result | ARI status and qualification |
+| Run custody | Run, universe and snapshot IDs; inventory ID and digests |
+| Method | Profile and topology |
+| Subject | Project roots and represented ref or dirty state |
+| Freshness | Opening and closing time with the freshness result |
+| ARI version | Payload commit and manifest hash |
+| Refresh basis | Prior canon lock when applicable |
+| Navigation | Paths to coverage, disagreements and the evidence index |
 
 State that closure applies only to the declared universe and methods. Never use
 `fully understood`, `absolute truth`, `proven safe`, or `100% complete` without
@@ -58,28 +55,30 @@ applicable` preliminary bodies but must declare `DRAFT`. Canon and above
 declare the intended `CURRENT / CLOSED` or `CURRENT / QUALIFIED` status. The
 validator rejects wording that does not match the profile/computed status.
 
-1. **Canon status, snapshot, profile, topology, and freshness**
-2. **Scope, exclusions, permissions, opaque surfaces, and limitations**
-3. **Executive system model**
-4. **Actors, system context, trust zones, and external dependencies**
-5. **Repository/component atlas and ownership**
-6. **Startup, lifecycle, and execution model**
-7. **End-to-end request, command, event, job, UI, and data flows**
-8. **Per-component chapters**
-9. **Interfaces, APIs, schemas, commands, events, and compatibility contracts**
-10. **Data model, persistence, caches, migrations, and consistency**
-11. **Configuration, environment, flags, secrets references, and variants**
-12. **Identity, authentication, authorization, trust, and privilege**
-13. **Concurrency, queues, scheduling, ordering, idempotency, and cancellation**
-14. **Failure modes, retries, fallback, recovery, rollback, backup, and restore**
-15. **Build, development, testing, fixtures, and code generation**
-16. **CI, release, deployment, infrastructure, and environment promotion**
-17. **Observability, alerting, operations, and runbooks**
-18. **Dependencies, supply chain, licenses, generated/vendor/binary artifacts**
-19. **Documentation/implementation contradictions and dead/duplicate paths**
-20. **Unknowns, disputes, exclusions, owner questions, and deciding evidence**
-21. **Coverage, overlap, validation, saturation, and freshness**
-22. **Change report** for incremental runs
+| Order | Required surface |
+|---:|---|
+| 1 | Canon status, snapshot, profile, topology, and freshness |
+| 2 | Scope, exclusions, permissions, opaque surfaces, and limitations |
+| 3 | Executive system model |
+| 4 | Actors, system context, trust zones, and external dependencies |
+| 5 | Repository/component atlas and ownership |
+| 6 | Startup, lifecycle, and execution model |
+| 7 | End-to-end request, command, event, job, UI, and data flows |
+| 8 | Per-component chapters |
+| 9 | Interfaces, APIs, schemas, commands, events, and compatibility contracts |
+| 10 | Data model, persistence, caches, migrations, and consistency |
+| 11 | Configuration, environment, flags, secrets references, and variants |
+| 12 | Identity, authentication, authorization, trust, and privilege |
+| 13 | Concurrency, queues, scheduling, ordering, idempotency, and cancellation |
+| 14 | Failure modes, retries, fallback, recovery, rollback, backup, and restore |
+| 15 | Build, development, testing, fixtures, and code generation |
+| 16 | CI, release, deployment, infrastructure, and environment promotion |
+| 17 | Observability, alerting, operations, and runbooks |
+| 18 | Dependencies, supply chain, licenses, generated/vendor/binary artifacts |
+| 19 | Documentation/implementation contradictions and dead/duplicate paths |
+| 20 | Unknowns, disputes, exclusions, owner questions, and deciding evidence |
+| 21 | Coverage, overlap, validation, saturation, and freshness |
+| 22 | Change report for incremental runs |
 
 The prose headings are only one side of this contract. For every full profile,
 `sections.json.canon_surfaces` must contain exactly one record for each of
@@ -131,9 +130,9 @@ certainty than the ledger.
 ### Terminal human briefing layer
 
 At the end of synthesis, compile the already-settled claim/evidence/edge graph
-into the five compact blocks under **Executive system model** plus the
-**Grounding** block under Coverage. This is a rendering pass, not another
-analysis phase: do not rescan the repository, launch another swarm, repeat
+into the five compact blocks under Executive system model plus the Grounding
+block under Coverage. This rendering pass uses settled evidence. It does not
+start another analysis phase: do not rescan the repository, launch another swarm, repeat
 adversarial review, create a parallel model, or let memorable language alter a
 claim. If a required upstream fact is absent, preserve it as unknown/disputed
 or omit the unsupported view.
@@ -164,13 +163,17 @@ Keep the package deliberately small:
 
 #### Diagram readability budget
 
-The default diagram is a briefing view, not a complete dependency graph. Apply
-these source-level constraints before publication:
+The default diagram is a briefing view. A complete dependency graph belongs in
+the supporting atlas and ledgers. Apply these source-level constraints before
+publication:
 
 - choose one architectural altitude and no more than 12 major nodes;
 - default flowcharts with more than four nodes to portrait `TB` or `TD`;
 - use `LR` only for a compact view of four or fewer nodes, never a long chain;
 - keep sequence diagrams to six or fewer participants;
+
+Labels and supporting detail have their own limits:
+
 - use short noun-phrase labels of at most 32 visible characters per line,
   wrapping at natural boundaries with `<br/>`; keep sequence messages at 48
   characters or fewer;
@@ -184,7 +187,7 @@ the single default diagram. Preserve the omitted detail in the component atlas,
 flow chapters, edge ledger, and cited prose. Do not solve overflow by making
 text smaller, exporting a wall-sized image, or requiring pan/zoom.
 
-The **Grounding** footer records run/snapshot/profile/status, the relevant
+The Grounding footer records run/snapshot/profile/status, the relevant
 claim states/evidence bases, material unknowns/disputes, ledger/coverage paths,
 and the exact staleness/regeneration rule. The briefing may link into detailed
 chapters instead of repeating their evidence. It must remain crisp: no invented
@@ -274,7 +277,7 @@ from leaking the synthesis it is supposed to test.
 
 Use atomic citations in the form `[ARI-C-0001]`. A citation refers to the claim
 record, which in turn points to evidence. Do not cite a file path in prose as a
-substitute for a claim; include paths for navigation in addition to the claim.
+substitute for a claim; include navigation paths alongside the claim.
 
 Under strict Canon/Deep/Assurance validation:
 
@@ -283,6 +286,9 @@ Under strict Canon/Deep/Assurance validation:
 - Put citations immediately after the assertion they support.
 - Do not cite one broad claim for multiple unrelated facts.
 - Keep declared intent visibly labeled and cite the declaration claim.
+
+State and counterevidence rules complete the prose contract:
+
 - Label inference/conditionality in prose when the claim is `TENTATIVE`,
   `CONDITIONAL`, `UNKNOWN`, `DISPUTED`, or `STALE`.
 - Do not omit contrary evidence from the nearest relevant section.
@@ -301,6 +307,9 @@ Give every material unknown/dispute a dedicated entry with:
 - disagreement ID and affected claim/edge/section IDs;
 - exact question or competing propositions;
 - evidence for each side and steps already attempted;
+
+Decision fields state the consequence and path to resolution:
+
 - operational/design consequence;
 - whether load-bearing;
 - permission, owner answer, artifact, environment, or probe needed to resolve.
@@ -326,6 +335,9 @@ separate numerators/denominators for:
 - independent overlap;
 - boundary accounting and boundary reconciliation;
 - material-claim evidence;
+
+Validation and saturation remain separate dimensions:
+
 - authorized validation scenarios;
 - canon citations;
 - discovery saturation/challenge yield.
@@ -352,6 +364,9 @@ Status language:
 - `CURRENT / CLOSED`: all selected-profile gates pass for this snapshot.
 - `CURRENT / QUALIFIED`: procedural closure passes with explicit material
   limitations that do not violate a mandatory gate.
+
+Non-closing states distinguish incomplete work from stale custody:
+
 - `PARTIAL`: required coverage/overlap/boundary/evidence/challenge gate fails.
 - `STALE`: represented source, environment, or receipt freshness drifted.
 - `BLOCKED`: permission, evidence, peer, or operator decision prevents progress.
@@ -368,25 +383,18 @@ Author only `CANON.draft.md` in the external run workspace while analysis is in
 progress. Do not repeatedly rewrite the subject project's `CANON.md`; that
 contaminates the scan and risks presenting unfinished work as current.
 
-Survey is not publishable. Before publishing a Canon-or-higher result:
+Survey is not publishable. A Canon-or-higher result follows this ordered gate:
 
-1. Complete all authored ledgers, reports, packets, evidence receipts, and the
-   draft, then invoke `ari_run.py ready` to create the authored-submission seal.
-   Full-profile closure requires exact `state=status=READY_FOR_VALIDATION`, the
-   current snapshot ID/hash, scope hash, live inventory/universe IDs, matching
-   ready timestamps, the fixed author assertion, and the exact authored
-   submission tree digest/file count. `READY_FOR_VALIDATION` is a custody-bound
-   handoff to validation, never self-declared closure.
-2. Validate all ledgers and citations.
-3. Recompute the closing snapshot/inventory.
-4. Run the required final zero-yield challenge sweep and record it.
-5. Produce `coverage.json` and `validation.json`.
-6. Hash the exact draft bytes.
-7. Publish with the finalizer using a same-directory temporary file and atomic
-   replace.
-8. Write `canon.lock.json` containing output path/hash, draft hash, run,
-   universe, snapshot, inventory, profile, topology, validator version/status,
-   coverage hash, ledger hashes, evidence index hash, and publish time.
+| Gate | Publication action |
+|---:|---|
+| 1 | Complete authored ledgers and examiner artifacts, then seal the draft with `ari_run.py ready`. Full-profile closure requires exact `state=status=READY_FOR_VALIDATION`, current scope and snapshot custody, live inventory/universe IDs, matching timestamps, the fixed author assertion and the authored-tree digest. This is a custody-bound handoff to validation. |
+| 2 | Validate all ledgers and citations. |
+| 3 | Recompute the closing snapshot and inventory. |
+| 4 | Run and record the required final zero-yield challenge sweep. |
+| 5 | Produce `coverage.json` and `validation.json`. |
+| 6 | Hash the exact draft bytes. |
+| 7 | Publish through the finalizer with same-directory staging and atomic replacement. |
+| 8 | Write `canon.lock.json` with output and draft hashes, run identities, validator result, coverage and ledger hashes, evidence-index hash and publication time. |
 
 Any authored byte change after `ready` breaks the submission seal and requires
 another explicit `ari_run.py ready` handoff. `refresh` always returns the run to
@@ -425,8 +433,8 @@ proven to be finalizer-owned. Move uncertain bytes to preservation quarantine;
 never overwrite or delete a concurrent owner edit merely to make rollback look
 clean.
 
-Atomicity is per artifact, not a crash-atomic transaction spanning canon and
-lock. Process death between the two atomic publications can leave a new canon
+Atomicity applies to each artifact. The canon and lock do not form a
+crash-atomic transaction. Process death between the two atomic publications can leave a new canon
 without its matching lock; treat any absent or mismatched lock as incomplete
 publication, preserve the visible bytes, and re-enter finalization only after
 fresh custody checks. Force replacement also assumes cooperative destination
@@ -448,8 +456,9 @@ grounded, revalidated, and resealed.
 
 ## Refresh and manual annotations
 
-Treat an existing canon and human edits as navigation/declarations, not evidence.
-Diff them for operator intent, then re-ground affected statements.
+Treat an existing canon and human edits as navigation or declarations. They do
+not supply evidence. Diff them for operator intent, then re-ground affected
+statements.
 
 Prefer clearly separated regions:
 
@@ -466,6 +475,9 @@ For incremental runs, include:
 - baseline lock and represented snapshot;
 - inventory and methodology delta;
 - added, removed, changed, revived, stale, and disputed claims;
+
+Impact and retention fields complete the refresh account:
+
 - sections/edges invalidated through dependency propagation;
 - runtime/external receipts expired by TTL;
 - unchanged claims retained and why their evidence/applicability stayed valid.
@@ -522,6 +534,9 @@ Before publishing, challenge the draft as a skeptical maintainer:
   and failure behavior?
 - Can every material statement be followed to current evidence?
 - Are configured, reachable, observed, declared, and unknown behaviors distinct?
+
+The remaining questions test visibility and reproducibility:
+
 - Are contradictions and inaccessible surfaces prominent rather than buried?
 - Are section boundaries stable contracts with reciprocal handshakes?
 - Does the executive summary preserve the caveats of its load-bearing claims?
@@ -586,13 +601,15 @@ A minimal completed `CANON.draft.md` retains all 22 exact headings:
 
 ## Canon status
 
-- ARI status: `DRAFT`
-- Run ID: `ARI-R-example`
-- Snapshot ID: `ARI-S-example`
-- Profile: `survey`
-- Topology: `solo-single`
-- Discovery universe: `ARI-U-example`
-- Closing freshness: `VERIFY`
+| Field | Value |
+|---|---|
+| ARI status | `DRAFT` |
+| Run ID | `ARI-R-example` |
+| Snapshot ID | `ARI-S-example` |
+| Profile | `survey` |
+| Topology | `solo-single` |
+| Discovery universe | `ARI-U-example` |
+| Closing freshness | `VERIFY` |
 
 ## Scope, permissions, and limitations
 
@@ -612,7 +629,8 @@ The final inventory maps all three units to one section. [ARI-C-S001]
 
 ## Startup, lifecycle, and execution model
 
-Startup behavior is unknown pending a physiology trace. [ARI-C-S001]
+The Survey did not establish startup behavior; a physiology trace remains
+required. [ARI-C-S001]
 
 ## End-to-end control and data flows
 
@@ -632,11 +650,12 @@ Not applicable to evidence available in this Survey. [ARI-C-S001]
 
 ## Configuration, environment, feature flags, and secrets flow
 
-Configuration behavior remains unknown at Survey depth. [ARI-C-S001]
+This preliminary anatomy pass did not establish configuration behavior.
+[ARI-C-S001]
 
 ## Identity, authorization, trust, and privilege boundaries
 
-Trust behavior remains unknown at Survey depth. [ARI-C-S001]
+The available Survey evidence does not establish trust behavior. [ARI-C-S001]
 
 ## Concurrency, jobs, queues, scheduling, and ordering
 
@@ -644,15 +663,16 @@ Not applicable to evidence available in this Survey. [ARI-C-S001]
 
 ## Failure modes, retries, recovery, and resilience
 
-Failure behavior remains unknown at Survey depth. [ARI-C-S001]
+Failure handling requires deeper tracing than this Survey provides.
+[ARI-C-S001]
 
 ## Build, development, testing, and code generation
 
-Build behavior remains unknown at Survey depth. [ARI-C-S001]
+Build behavior remains an explicit preliminary unknown. [ARI-C-S001]
 
 ## CI, release, deployment, infrastructure, and rollback
 
-Delivery behavior remains unknown at Survey depth. [ARI-C-S001]
+No delivery behavior was established at the selected depth. [ARI-C-S001]
 
 ## Observability and operations
 
@@ -660,7 +680,8 @@ Operational behavior remains unknown at Survey depth. [ARI-C-S001]
 
 ## Dependencies, supply chain, licenses, generated and opaque artifacts
 
-Supply-chain behavior remains unknown at Survey depth. [ARI-C-S001]
+Supply-chain behavior remains outside the evidence established by this pass.
+[ARI-C-S001]
 
 ## Documentation and implementation contradictions
 
@@ -674,15 +695,17 @@ Canon-depth behavior and independent verification remain intentionally unknown. 
 
 Each line is an integer numerator/denominator copied from coverage output. [ARI-C-S001]
 
-- Disposition: 3/3
-- Examination: 3/3
-- Overlap: 0/0
-- Boundary: 0/0
-- Evidence: 1/1
-- Validation: 0/0
-- Citation: 1/1
-- Saturation: 0/0
-- Freshness: 2/2
+| Coverage line |
+|---|
+| Disposition: 3/3 |
+| Examination: 3/3 |
+| Overlap: 0/0 |
+| Boundary: 0/0 |
+| Evidence: 1/1 |
+| Validation: 0/0 |
+| Citation: 1/1 |
+| Saturation: 0/0 |
+| Freshness: 2/2 |
 
 ## Change report
 
