@@ -1,0 +1,25 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "LICENSE.txt": "9234cc62970c6e791555b9e214e2f0817aeb40724c6f81dae19465a136720da6",
+    "SKILL.md": "cb3fcffdddb23e8aaabbfe07c554014c103f36eb6fe3e43ae3bd397365125c71",
+    "agents/openai.yaml": "93a1574254822e891fb967a6e9917839d8844637ab507a5619ce170a15328659",
+    "assets/CANON.template.md": "b53f01fefabac617543105da25842c47540340177d1bd81e8fe48d31c05cc96c",
+    "assets/PACKET.template.md": "5c1f71571bc4996c5aae0cd848bf830ee6e30398a016c0f7fc8a61ef89d27072",
+    "assets/REPORT.template.md": "6485d65fa82e1ce5aa770e5aba8e66116b1594c2faf9d83372eeecc2d93859f6",
+    "install.sh": "1e00c28b1d326cf8fc5fa54e95fe9c5c8866dfd5a0f13ad19b26b043c03b2502",
+    "references/AUTHORING_EXAMPLE.md": "a793aa8b22ccf67579351a075fbaf9c75cf8295baa5c49be5a3eea1c6a6b0283",
+    "references/CANON_CONTRACT.md": "441911b765fcec4cbe63b98826b43b1973d75d0016efad49765edff206c5030a",
+    "references/EVIDENCE.md": "0b96de9d0514b72955d0d7d0873ab858400dcddbd332db8a419ed7b1f3c0c883",
+    "references/PORTABILITY.md": "a1f979f16f3e3c14021e6858801fee499c9df427d69ebb2a2b0f3542d6b233f7",
+    "references/PROTOCOL.md": "dcc8836ae3377ece45b3ad7bd7ed9c77181d269290c1033fcb13d3728cb1675f",
+    "scripts/ari_derived.py": "83480e0d61b2e96e6f414ad6d441b14a5395f894ea16eaaf35e22de67aed17e3",
+    "scripts/ari_doctor.py": "f3902d3ebcb0aed3dd1c5b10350a0a68eb484b42867a2a64bba79efeae72813f",
+    "scripts/ari_finalize.py": "5cf5796d3baf80aab49a3ad21056d2ede2ceb342f48d1b9160b3955f35f85c1e",
+    "scripts/ari_inventory.py": "e61071239c9ce93875f288c718f468b6984277d7ea993fd665071e2bfe8ca9f2",
+    "scripts/ari_run.py": "3e292761dc27d015bcebf63d5f8174189f8300b6651f28791efa03f762a0fb20",
+    "scripts/ari_update_check.py": "e232273c8c5495ebcd7a48e3836891f453f3757823237c15e18d88eb0cc164ba",
+    "scripts/ari_validate.py": "01e2d108bdfbc3bb78f3f72f10bc0a95ceb7532ffa9a1893e45d368ac29b4a5b"
+  },
+  "schema": "ari.payload-manifest.v1"
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "ARI"
+  short_description: "Evidence-backed project resonance imaging"
+  default_prompt: "Use $ari to build a snapshot-bound, evidence-traceable canon for this project."
+
+policy:
+  allow_implicit_invocation: false
